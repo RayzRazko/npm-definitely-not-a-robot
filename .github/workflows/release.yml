@@ -18,30 +18,27 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 11
       - uses: actions/setup-node@v7
         with:
           # Trusted publishing needs npm 11.5.1 or later, which comes with Node 24.
           node-version: 24
-          cache: pnpm
+          cache: npm
           registry-url: https://registry.npmjs.org
       - name: Check the tag matches package.json
         run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
       - name: Release notes from CHANGELOG.md
         run: node scripts/release-notes.mjs "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
       # Ubuntu blocks the user namespaces Chrome's sandbox needs. Playwright turns the sandbox off;
       # Puppeteer, as the README runs it, keeps it on.
       - name: Let Chrome's sandbox run
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Install the packed tarball into an empty project and run the README quickstart
-        run: pnpm smoke
+        run: npm run smoke
       # Both steps skip what's already done, so a failed run can be re-run, and a version published
       # by hand (1.0.0) still gets its GitHub release.
-      - name: Publish (prepublishOnly runs pnpm check:lib first)
+      - name: Publish (prepublishOnly runs npm run check:lib first)
         run: |
           package="$(node -p 'require("./package.json").name')@${GITHUB_REF_NAME#v}"
           if npm view "$package" version > /dev/null 2>&1; then

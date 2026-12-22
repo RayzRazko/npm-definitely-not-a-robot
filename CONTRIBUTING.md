@@ -5,15 +5,15 @@ Thanks for helping. Bug reports with a reproduction are the most useful thing yo
 ## Setup
 
 ```bash
-pnpm install
-pnpm exec playwright install chromium
+npm install
+npx playwright install chromium
 ```
 
 ## Before you open a pull request
 
 ```bash
-pnpm check   # types, lint, unit and browser tests, build, website build
-pnpm smoke   # packs the library, installs it into an empty folder, runs the README quickstart
+npm run check   # types, lint, unit and browser tests, build, website build
+npm run smoke   # packs the library, installs it into an empty folder, runs the README quickstart
 ```
 
 ## How the code is laid out
@@ -32,5 +32,5 @@ timings. Include the seed in your issue if the bug depends on movement.
 
 ## Style
 
-Biome formats and lints (`pnpm format`). Write comments that explain why, and changelog entries
+Biome formats and lints (`npm run format`). Write comments that explain why, and changelog entries
 for users: what they can do now, not what files changed.

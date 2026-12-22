@@ -1,5 +1,5 @@
 /**
- * The landing site (`pnpm site:dev`, `pnpm site:build`). Pages are plain HTML with `<!--@name-->`
+ * The landing site (`npm run site:dev`, `npm run site:build`). Pages are plain HTML with `<!--@name-->`
  * markers that are filled in at build time: the shared parts from `site/partials/<name>.html`, and
  * from the repo itself the README's FAQ and video captions, the examples, and CHANGELOG.md. Every
  * `index.html` under `site/` is a page.

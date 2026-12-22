@@ -2,6 +2,12 @@
 
 What's new, newest first. Each entry says what you can do now.
 
+## 2026-12-22
+
+### Install straight from git · New
+- `npm install --allow-git=root github:RayzRazko/npm-definitely-not-a-robot` installs the latest
+  code, built as it installs, so you don't have to wait for a release.
+
 ## 2026-11-03
 
 ### Every point of a mouse path reaches slow and remote browsers (PRD 11) · Improved

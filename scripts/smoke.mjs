@@ -41,8 +41,8 @@ const syntheticSessions = recipe('synthetic-sessions.mjs')
 const dir = mkdtempSync(join(tmpdir(), 'dnar-smoke-'))
 try {
     step('build and pack')
-    run('pnpm build')
-    run(`pnpm pack --pack-destination ${dir}`)
+    // Packing runs `prepare`, which builds.
+    run(`npm pack --pack-destination ${dir}`)
     const tarball = readdirSync(dir).find((f) => f.endsWith('.tgz'))
     const devDependencies = JSON.parse(
         readFileSync(join(root, 'package.json'), 'utf8')

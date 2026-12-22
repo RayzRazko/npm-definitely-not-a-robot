@@ -1,5 +1,5 @@
 /**
- * Renders the site's Open Graph image (`pnpm site:og`), the card shown when the site is shared.
+ * Renders the site's Open Graph image (`npm run site:og`), the card shown when the site is shared.
  * The two paths are the library's own: Playwright's straight jump next to a planned human move.
  */
 import { join } from 'node:path'

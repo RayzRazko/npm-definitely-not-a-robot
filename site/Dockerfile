@@ -2,14 +2,12 @@
 # library itself), then served as static files by Caddy. Build context: the repo root.
 FROM node:24-alpine AS build
 WORKDIR /repo
-RUN npm install -g pnpm@11
-# Packages download from the lockfile alone, so this layer stays cached until it changes.
-COPY pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm fetch
-COPY package.json ./
-RUN pnpm install --offline --frozen-lockfile
+# This layer stays cached until the dependencies change. Scripts are skipped because `prepare`
+# builds the library, and its sources aren't copied yet.
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
 COPY . .
-RUN pnpm site:build
+RUN npm run site:build
 
 FROM caddy:2-alpine
 COPY site/Caddyfile /etc/caddy/Caddyfile

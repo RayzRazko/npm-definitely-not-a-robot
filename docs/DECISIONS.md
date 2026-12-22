@@ -19,7 +19,7 @@ Settled choices. Don't relitigate; add new calls with a date.
   - The website (`site/`) deploys to Railway with `railway up` from a clean export of `main`.
     Recipe and ids: `docs/DEPLOY.md`.
 - **The real surface**: a stranger installing the packed tarball into an empty folder and running
-  the README quickstart against a real page in Chromium (`pnpm smoke`). Also the website at
+  the README quickstart against a real page in Chromium (`npm run smoke`). Also the website at
   https://site-production-4098.up.railway.app.
 - **Test account**: none needed (no accounts).
 - **Third-party services**: Railway, for this project's own services only. GitHub: this repo
@@ -87,17 +87,18 @@ Settled choices. Don't relitigate; add new calls with a date.
 - Build moved from tsup to tsdown (2026-11-03, when the user asked for every dependency on its
   latest release): tsup 9 calls TypeScript's JS compiler API for declarations, which TypeScript 7
   no longer ships; tsdown supports 7. The build runs publint and arethetypeswrong, so a wrong
-  `exports` path fails `pnpm build` instead of reaching users.
+  `exports` path fails `npm run build` instead of reaching users.
 - Dependencies stay on their latest releases. CI's GitHub Actions too.
-- pnpm. Add packages with `pnpm add <pkg>@latest`, never by hand-editing versions.
+- npm, so the package installs straight from git: npm builds it with `prepare` on the way in. Add
+  packages with `npm install <pkg>@latest`, never by hand-editing versions.
 - Vitest for unit tests; integration tests drive real headless Chromium through Playwright.
 - Biome for lint and format: 4 spaces, single quotes, no semicolons, 100 columns (the repo's old
   Prettier style).
-- Gates before merging: `pnpm check` (types, lint, unit + integration tests, build, website build) and
-  `pnpm smoke` (pack, install into an empty folder, run the quickstart).
+- Gates before merging: `npm run check` (types, lint, unit + integration tests, build, website build) and
+  `npm run smoke` (pack, install into an empty folder, run the quickstart).
 - One feature per commit, plain messages, changelog entry in the same commit.
 - Every user-visible feature ships with a short demo video of it in action, recorded by the
-  library itself (`pnpm demos`, from PRD 02 on), shown in the README and on the site.
+  library itself (`npm run demos`, from PRD 02 on), shown in the README and on the site.
 
 ## Releases
 
@@ -107,7 +108,7 @@ Settled choices. Don't relitigate; add new calls with a date.
 - To release: `npm version <patch|minor|major> --no-git-tag-version`, mark the top changelog day
   with the new version, commit `Release v<version>`, then `git tag v<version>` and push the commit
   and the tag. The release workflow checks the tag matches `package.json`, runs smoke and
-  `pnpm check:lib` (`check` without the website, so a site problem can't hold up a release), publishes with provenance and makes the GitHub release from the changelog.
+  `npm run check:lib` (`check` without the website, so a site problem can't hold up a release), publishes with provenance and makes the GitHub release from the changelog.
 - Publishing uses npm trusted publishing: npm trusts `release.yml` in this repo, so there's no npm
   token in GitHub to leak or rotate. npm only allows linking a package that already exists, so
   1.0.0 (2026-11-03) was published from the user's machine, without provenance.

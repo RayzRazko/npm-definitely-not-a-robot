@@ -3,9 +3,9 @@
  * poster frame (for the site) and a GIF (for the README). Needs ffmpeg and cwebp on the PATH
  * (`brew install ffmpeg webp`).
  *
- *   pnpm demos              all of them
- *   pnpm demos hero typing  just these
- *   pnpm demos --posters    only the poster frames, from the MP4s already there
+ *   npm run demos              all of them
+ *   npm run demos -- hero typing  just these
+ *   npm run demos -- --posters    only the poster frames, from the MP4s already there
  */
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs'

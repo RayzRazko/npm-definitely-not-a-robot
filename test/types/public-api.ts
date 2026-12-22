@@ -1,4 +1,4 @@
-// Compiled by `pnpm typecheck`, never run. Checks the public types against Playwright's real ones:
+// Compiled by `npm run typecheck`, never run. Checks the public types against Playwright's real ones:
 // what should compile does, and `@ts-expect-error` marks what must not.
 import type { Frame, Locator, Page } from 'playwright'
 import { createHuman, type defineDriver, type Human } from '../../src'

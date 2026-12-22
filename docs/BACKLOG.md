@@ -39,7 +39,7 @@ Adapted for an open-source developer library. Not applicable: accounts, email, p
 database backups (no server-side product). "Can pay" means sponsorship.
 
 - [x] The core job works for a stranger: the packed tarball installs into an empty folder and the
-      README quickstart runs first time against a real page (`pnpm smoke`)
+      README quickstart runs first time against a real page (`npm run smoke`)
 - [x] First value in under two minutes: install plus a quickstart of ten lines or fewer
 - [x] Errors say what happened and what to do (target not found, not visible, wrong page type)
 - [x] README first screen says who it's for, the outcome and why this over the alternatives, with

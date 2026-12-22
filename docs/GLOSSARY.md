@@ -202,7 +202,7 @@ and `import 'definitely-not-a-robot/playwright'` resolve to.
 **Side effect (on import).** Code that does something just because a module was imported. The old
 version launched a browser on import; libraries should do nothing until called.
 
-**Tarball / `pnpm pack`.** The `.tgz` file npm actually publishes. Our smoke test installs that
+**Tarball / `npm pack`.** The `.tgz` file npm actually publishes. Our smoke test installs that
 exact file into an empty folder, so we test what users get, not our source tree.
 
 **Provenance.** A signed statement, shown on npm, that a published version was built from a
@@ -262,7 +262,7 @@ The `<!--@faq-->` style markers in `site/*.html` are replaced with the README's 
 changelog and highlighted code at build time.
 
 **Open Graph image.** The picture social apps and chat tools show when someone shares a link.
-`site/public/og.png`, rendered by `pnpm site:og` from the library's own motion planner.
+`site/public/og.png`, rendered by `npm run site:og` from the library's own motion planner.
 
 **Container (Docker image).** A packaged, self-contained copy of an app and everything it needs to
 run. `site/Dockerfile` builds the site in one stage, then copies the finished files into a small
@@ -272,7 +272,7 @@ web server image (Caddy) that Railway runs.
 site's demo doesn't play by itself and videos don't autoplay.
 
 **Poster frame.** The still image a `<video>` shows until it plays (its `poster` attribute). The
-site loads videos only as they scroll near, so without one each card is blank until then. `pnpm
+site loads videos only as they scroll near, so without one each card is blank until then. `npm run
 demos` saves the frame each clip starts on as a WebP next to the MP4.
 
 **WebP.** An image format every current browser shows, usually less than half the size of a JPEG

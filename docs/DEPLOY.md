@@ -17,9 +17,9 @@ A static site built from `site/` and served by Caddy on Railway.
 Locally:
 
 ```sh
-pnpm site:dev       # http://localhost:5173, with the demo videos served from docs/media
-pnpm site:build     # site/dist
-pnpm site:og        # re-render site/public/og.png after changing the headline
+npm run site:dev       # http://localhost:5173, with the demo videos served from docs/media
+npm run site:build     # site/dist
+npm run site:og        # re-render site/public/og.png after changing the headline
 ```
 
 To deploy, from a clean export of `main` (never from a working tree):

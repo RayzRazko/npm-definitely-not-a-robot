@@ -17,6 +17,13 @@ and clicks where a hand would, typing has a real rhythm, and scrolling turns the
 npm install definitely-not-a-robot
 ```
 
+Or straight from git, to get changes that aren't released yet (npm builds it as it installs; npm 12
+refuses git packages without `--allow-git`):
+
+```bash
+npm install --allow-git=root github:RayzRazko/npm-definitely-not-a-robot
+```
+
 [![CI](https://github.com/dougwithseismic/npm-definitely-not-a-robot/actions/workflows/ci.yml/badge.svg)](https://github.com/dougwithseismic/npm-definitely-not-a-robot/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/definitely-not-a-robot?color=111)](https://www.npmjs.com/package/definitely-not-a-robot)
 [![types](https://img.shields.io/badge/types-included-111)](#api)
